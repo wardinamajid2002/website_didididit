@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cancer Research</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        background: #f8f3e9;
+        text-align: center;
+        color: #5a3b1e;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>scan your ingredients</h1>
+<p> we will tell you the ingredients and alert the risk associated with it</p>
+
+
+
+<!-- <form class="search-bar" action="search-results.html" method="get">
+        <input type="search" id="search-input" name="query" placeholder="Search...">
+        <button type="submit">Search</button>
+
+        <script src="search.js"></script>
+    </form> -->
+
+<input type="text" id="searchBox" placeholder="Search...">
+<button id="btnSearch">Search</button>
+
+<div id="results"></div> 
+
+
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </p>
+
+  <div class="page-container">
+
+    <img src="didifound.png" class="ninja" alt="Didi Ninja">    
+
+<script>
+// Your JSON data
+const data = [
+  { "Item Name": "ayam", "gto": "masak lemak,kari" },
+  { "Item Name": "ikan", "gto": "pari,buntal" }
+];
+
+document.getElementById("btnSearch").addEventListener("click", () => {
+    const input = document.getElementById("searchBox").value.trim().toLowerCase();
+    const resultsDiv = document.getElementById("results");
+
+    resultsDiv.innerHTML = ""; // clear previous results
+
+    if (input === "") {
+        resultsDiv.innerHTML = "<div class='itemBox'>Please enter an ingredient.</div>";
+        return;
+    }
+
+    // Search the JSON
+    const matches = data.filter(item =>
+        item["Item Name"].toLowerCase().includes(input)
+    );
+
+    if (matches.length === 0) {
+        resultsDiv.innerHTML = "<div class='itemBox'>No results found.</div>";
+        return;
+    }
+   
+    matches.forEach(item => {
+        resultsDiv.innerHTML += `
+            <div class="itemBox">
+                <strong>Item:</strong> ${item["Item Name"]} <br>
+                <strong>Related:</strong> ${item["gto"]}
+            </div>
+        `;
+    });
+});
+</script>
+    
+
+
+  
+</script>
+    
+</body>
+</html>
